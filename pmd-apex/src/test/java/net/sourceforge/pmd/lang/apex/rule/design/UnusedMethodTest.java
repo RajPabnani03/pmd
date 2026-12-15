@@ -29,6 +29,15 @@ class UnusedMethodTest {
         assertViolation(report.getViolations().get(0), "Foo.cls", 10); // line 10 is method unusedMethod()
     }
 
+    @Test
+    void invocableMethodsAreNotReported() throws Exception {
+        // https://github.com/pmd/pmd/issues/5897
+        Path testProjectDir = Paths.get("src/test/resources/net/sourceforge/pmd/lang/apex/rule/design/UnusedMethod/project2");
+        Report report = runRule(testProjectDir);
+        assertEquals(1, report.getViolations().size());
+        assertViolation(report.getViolations().get(0), "InvocableActions.cls", 14); // line 14 is method reallyUnused()
+    }
+
     private Report runRule(Path testProjectDir) throws IOException {
         return ApexMultifileTestSupport.runRule(tempDir, testProjectDir, "design", "UnusedMethod");
     }

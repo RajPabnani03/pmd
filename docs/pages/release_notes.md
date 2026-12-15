@@ -73,6 +73,8 @@ This is a {{ site.pmd.release_type }} release.
     * [#7468](https://github.com/pmd/pmd/issues/7468): \[cli] Random "An unknown exception occurred" errors when the progress bar writes to a non-interactive output (StringIndexOutOfBoundsException in ProgressBarUtil) 
 * apex-bestpractices
     * [#7332](https://github.com/pmd/pmd/issues/7332): \[apex] QueueableWithoutFinalizer: False negative when Queueable/QueueableContext is qualified with System namespace
+* apex-design
+    * [#5897](https://github.com/pmd/pmd/issues/5897): \[apex] UnusedMethod: False positive for invocable methods
 * apex-security
     * [#5511](https://github.com/pmd/pmd/issues/5511): \[apex] ApexSharingViolations violation for classes without modifiers includes all lines as location of the violation
     * [#5633](https://github.com/pmd/pmd/issues/5633): \[apex] ApexCRUDViolation: False positive due to SObject name case sensitive check
